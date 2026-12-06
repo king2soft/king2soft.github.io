@@ -17,7 +17,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../../assets/style.css">
-<style>:root{--accent:#f0a13e}</style>
+<style>:root{--accent:#f0a13e}</style><style>
+.upd{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.upd li{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.upd li:first-child{border-top:0;padding-top:0}
+.upd-date{flex:0 0 auto;min-width:104px;font-size:12px;color:var(--accent,var(--green));padding-top:3px}
+.upd-body{min-width:0;flex:1 1 auto}
+.upd-body b{display:block;font-size:15px;font-weight:600;margin-bottom:5px;line-height:1.45}
+.upd-body p{margin:0;font-size:14px;color:#b9c8c4;line-height:1.7}
+.upd-tag{display:inline-block;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 7px;margin-inline-end:8px;vertical-align:middle}
+@media (max-width:480px){
+  .upd li{flex-direction:column;gap:5px;padding:14px 0}
+  .upd-date{min-width:0;padding-top:0}
+}
+</style>
 
 </head>
 <body>
@@ -47,6 +60,47 @@
     <section class="block">
       <h2>// التقنيات</h2>
       <div class="stack"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Blogger XML</span><span>LocalStorage</span><span>RTL</span></div>
+    </section>
+    <section class="block">
+      <h2>// آخر التحديثات</h2>
+      <ol class="upd">
+      <li>
+        <span class="upd-date mono">٦ ديسمبر ٢٠٢٦</span>
+        <div class="upd-body">
+          <b><span class="upd-tag mono">v23</span>لوحة العميل بقت أزرار، وإلغاء الطلبات، وعنوان مفصّل</b>
+          <p>أزرار لوحة العميل اتظبطت، وإلغاء وحذف طلبات العملاء، وعنوان بقت له خانات منفصلة (سطر ١، سطر ٢، علامة مميزة، المدينة، المحافظة)، وتليفون تاني اختياري وواتساب، والفوتر اتقصّر.</p>
+        </div>
+      </li>
+      <li>
+        <span class="upd-date mono"></span>
+        <div class="upd-body">
+          <b><span class="upd-tag mono">v18</span>شريط السعر بقى نطاق بسنتين</b>
+          <p>شريط الأسعار اتحوّل من شيبس لنطاق بسنتين بخانات min/max، وصف الشيبس بقى الكل / الصفقات / أضيف حديثًا / المتداول الآن بعدّاد مباشر جنب كل واحد، وأقسام جديدة، والتوستات بقت طابور واحد بدل ما تتراكم، والإيموجي اتبدّل بأيقونات SVG.</p>
+        </div>
+      </li>
+      <li>
+        <span class="upd-date mono"></span>
+        <div class="upd-body">
+          <b><span class="upd-tag mono">v17</span>عدد المنتجات جنب كل قسم</b>
+          <p>عدد المنتجات بقى ظاهر جنب اسم كل قسم في القايمة الجانبية وقايمة «جميع المتاجر»، ومحسوب تلقائيًا من المنتجات النشطة مش رقم ثابت.</p>
+        </div>
+      </li>
+      <li>
+        <span class="upd-date mono">٥ ديسمبر ٢٠٢٦</span>
+        <div class="upd-body">
+          <b><span class="upd-tag mono">v16</span>٥٨ منتج حقيقي</b>
+          <p>التوسع من ١٢ لـ٥٨ منتج حقيقي: صورة وسعر وموديل لكل منتج من إعلانات السوق المصري، وكل صورة اتفحصت بصريًا، وفحص كامل في متصفح حقيقي بدون أخطاء جافاسكريبت.</p>
+        </div>
+      </li>
+      <li>
+        <span class="upd-date mono">٥ ديسمبر ٢٠٢٦</span>
+        <div class="upd-body">
+          <b><span class="upd-tag mono">v15</span>أول منتجات حقيقية</b>
+          <p>أول ١٢ منتج حقيقي بصور وأسعار بالجنيه المصري، وسطر مصدر تحت كل منتج، وعرض «بدون تقييمات» لما مفيش تقييمات.</p>
+        </div>
+      </li>
+      </ol>
+      <p class="note">السجل الكامل من v10 لـv23 مكتوب في README المستودع، والتواريخ من كوميتات المستودع.</p>
     </section>
     <section class="block">
       <h2>// اللينكات</h2>
