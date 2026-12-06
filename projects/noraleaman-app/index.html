@@ -17,7 +17,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../../assets/style.css">
-<style>:root{--accent:#22c1a8}</style>
+<style>:root{--accent:#22c1a8}</style><style>
+.upd{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.upd li{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.upd li:first-child{border-top:0;padding-top:0}
+.upd-date{flex:0 0 auto;min-width:104px;font-size:12px;color:var(--accent,var(--green));padding-top:3px}
+.upd-body{min-width:0;flex:1 1 auto}
+.upd-body b{display:block;font-size:15px;font-weight:600;margin-bottom:5px;line-height:1.45}
+.upd-body p{margin:0;font-size:14px;color:#b9c8c4;line-height:1.7}
+.upd-tag{display:inline-block;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 7px;margin-inline-end:8px;vertical-align:middle}
+@media (max-width:480px){
+  .upd li{flex-direction:column;gap:5px;padding:14px 0}
+  .upd-date{min-width:0;padding-top:0}
+}
+</style>
 
 </head>
 <body>
@@ -47,6 +60,47 @@
     <section class="block">
       <h2>// التقنيات</h2>
       <div class="stack"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>PWA</span><span>WebView</span><span>LocalStorage</span></div>
+    </section>
+    <section class="block">
+      <h2>// آخر التحديثات</h2>
+      <ol class="upd">
+      <li>
+        <span class="upd-date mono">٦ ديسمبر ٢٠٢٦</span>
+        <div class="upd-body">
+          <b><span class="upd-tag mono">v1.4</span>بناء الأندرويد بقى v1.4</b>
+          <p>رفع رقم الإصدار لـv1.4 (versionCode 5) في المانيفست وسكربت البناء، وتنزيل أوضح: زرار التنزيل اتنقل لصف أزرار التحكم، وأيقونة جديدة في الإشعارات، وإصلاح تعارض تعريفات الموقع مع التطبيق اللي كان بيخلي التنزيل يروح لذاكرة المتصفح.</p>
+        </div>
+      </li>
+      <li>
+        <span class="upd-date mono"></span>
+        <div class="upd-body">
+          <b><span class="upd-tag mono">v1.3</span>الأذان من غير نت</b>
+          <p>صوت الأذان مدمج في التطبيق، وتنبيهات الأذكار فضلت شغالة بعد قفل التطبيق وبعد إعادة تشغيل الجهاز، مع لوحة تنبيهات.</p>
+        </div>
+      </li>
+      <li>
+        <span class="upd-date mono"></span>
+        <div class="upd-body">
+          <b><span class="upd-tag mono">v1.2</span>تنزيل السور للاستماع أوفلاين</b>
+          <p>زرار تنزيل لكل سورة حسب القارئ المختار، والحفظ على الجهاز، وشاشة إدارة التنزيلات، واستكمال التنزيل عند الانقطاع.</p>
+        </div>
+      </li>
+      <li>
+        <span class="upd-date mono"></span>
+        <div class="upd-body">
+          <b><span class="upd-tag mono">v1.1</span>التطبيق بيشتغل أوفلاين بالكامل</b>
+          <p>كل صفحات الموقع مدمجة جوه التطبيق وبتفتح من غير نت، والصوت والتفسير بيشتغلوا أونلاين لما يكون في اتصال.</p>
+        </div>
+      </li>
+      <li>
+        <span class="upd-date mono"></span>
+        <div class="upd-body">
+          <b><span class="upd-tag mono">v1.0</span>أول نسخة أندرويد</b>
+          <p>أول APK بيفتح موقع نور الإيمان داخل WebView، مع مواقيت الصلاة والأذان والتنبيهات.</p>
+        </div>
+      </li>
+      </ol>
+      <p class="note">السجل الكامل من v1.0 لـv1.4 في README المستودع، وتاريخ v1.4 من كوميتات المستودع.</p>
     </section>
     <section class="block">
       <h2>// اللينكات</h2>
