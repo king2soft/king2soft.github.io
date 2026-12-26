@@ -302,15 +302,117 @@ html[dir="ltr"] .field.i18n-wide select { width: 100%; }
   window.NB_I18N = { lang: LANG, country: visitorCountry(), t: function (s) { var t = tr(s); return t === null ? s : t; }, apply: apply };
 })();
 </script>
-<style id="nb-apk-css">
-html body{padding-bottom:104px}
-.nb-dl{position:fixed;inset-inline:0;bottom:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,0));pointer-events:none}
-.nb-dl a{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:999px;background:#12b981;color:#04211a;font:700 15px/1.1 Cairo,system-ui,sans-serif;text-decoration:none}
-.nb-dl span{pointer-events:auto;color:#d7e5df;font:400 10.5px/1.35 Cairo,system-ui,sans-serif;text-align:center;opacity:.9}
+<style id="nb-fab-css">
+/*<![CDATA[*/
+#nb-fab{position:fixed;z-index:2147483000;inset-inline-end:14px;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;font-family:Cairo,system-ui,-apple-system,Segoe UI,sans-serif;direction:inherit}
+#nb-fab a.nb-fab-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:58px;height:58px;border-radius:50%;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.28),0 2px 6px rgba(0,0,0,.18);transition:transform .16s ease,box-shadow .16s ease;position:relative}
+#nb-fab a.nb-fab-btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.32)}
+#nb-fab a.nb-fab-btn svg{width:26px;height:26px;display:block}
+#nb-fab .nb-fab-label{display:none;font-size:13.5px;font-weight:700;line-height:1;padding:9px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+@media (min-width:900px){#nb-fab .nb-fab-label{display:inline-block}}
+#nb-fab[dir="rtl"],html[dir="rtl"] #nb-fab{flex-direction:row-reverse}
+#nb-fab{transition:opacity .2s ease,transform .2s ease}
+@media (max-width:899px){#nb-fab.nb-pre{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px)}}
+#nb-fab .nb-fab-note{max-width:min(258px,72vw)}
+#nb-fab .nb-fab-note{position:absolute;inset-inline-end:0;bottom:70px;width:min(258px,72vw);padding:10px 12px;border-radius:12px;background:rgba(17,24,39,.95);color:#f9fafb;font-size:11.5px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .16s ease,transform .16s ease}
+#nb-fab.nb-open .nb-fab-note,#nb-fab:hover .nb-fab-note,#nb-fab:focus-within .nb-fab-note{opacity:1;transform:translateY(0);pointer-events:auto}
+@media (max-width:899px){#nb-fab{inset-inline-end:12px;bottom:calc(14px + env(safe-area-inset-bottom))}#nb-fab a.nb-fab-btn{width:48px;height:48px}#nb-fab a.nb-fab-btn svg{width:22px;height:22px}}
+/*]]>*/
 </style>
-<script id="nb-apk-btn">
-(function(){var APK="https://drive.google.com/file/d/1CE2KEFpusgv3J4mcsG_E3FMZ0r6YCcSX/view";var L=(window.NB_I18N&&window.NB_I18N.lang)||"ar";var T={ar:["⬇ تحميل التطبيق","أندرويد بيطلب السماح بالتثبيت من مصدر غير معروف"],en:["⬇ Download the app","Android will ask you to allow installing from unknown sources"],fr:["⬇ Télécharger l'app","Android vous demandera d'autoriser l'installation de sources inconnues"]};var t=T[L]||T.ar;var d=document.createElement("div");d.className="nb-dl";var a=document.createElement("a");a.href=APK;a.rel="noopener";a.textContent=t[0];var sp=document.createElement("span");sp.textContent=t[1];d.appendChild(a);d.appendChild(sp);document.body.appendChild(d);})();
-</script>
+<script id="nb-fab-btn">//<![CDATA[
+(function(){
+  var APK="https://drive.google.com/file/d/1CE2KEFpusgv3J4mcsG_E3FMZ0r6YCcSX/view";
+  var BG="#12b981", FG="#04211a";
+  var L=(window.NB_I18N&&window.NB_I18N.lang)||"ar";
+  var T={
+    ar:{btn:"تحميل التطبيق",note:"أندرويد بيطلب السماح بالتثبيت من مصدر غير معروف."},
+    en:{btn:"Download the app",note:"Android will ask you to allow installing from unknown sources."},
+    fr:{btn:"Télécharger l'app",note:"Android vous demandera d'autoriser l'installation de sources inconnues."}
+  };
+  var t=T[L]||T.ar;
+  function build(){
+    var w=document.createElement("div"); w.id="nb-fab";
+    var a=document.createElement("a"); a.className="nb-fab-btn"; a.href=APK; a.rel="noopener";
+    a.setAttribute("aria-label",t.btn); a.title=t.btn; a.style.background=BG; a.style.color=FG;
+    a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></svg>';
+    var lab=document.createElement("span"); lab.className="nb-fab-label"; lab.textContent=t.btn; lab.style.background=BG; lab.style.color=FG;
+    var note=document.createElement("div"); note.className="nb-fab-note"; note.setAttribute("role","status"); note.textContent=t.note;
+    w.appendChild(a); w.appendChild(lab); w.appendChild(note);
+    var first=true,tmr=null;
+    function close(){w.classList.remove("nb-open");first=true;if(tmr){clearTimeout(tmr);tmr=null;}}
+    a.addEventListener("click",function(ev){
+      var touch=(window.matchMedia&&window.matchMedia("(max-width:899px)").matches);
+      if(touch&&first){ ev.preventDefault(); first=false; w.classList.add("nb-open"); tmr=setTimeout(close,4000); }
+    });
+    document.addEventListener("click",function(ev){ if(!w.contains(ev.target)) close(); },true);
+    document.addEventListener("touchstart",function(ev){ if(!w.contains(ev.target)) close(); },true);
+    function lift(){
+      try{
+        var max=0, els=document.body.querySelectorAll("*");
+        for(var i=0;i<els.length;i++){
+          var el=els[i];
+          if(el.id==="nb-fab"||w.contains(el))continue;
+          var cs=getComputedStyle(el);
+          if(cs.position!=="fixed"&&cs.position!=="sticky")continue;
+          if(cs.display==="none"||cs.visibility==="hidden"||cs.opacity==="0")continue;
+          var r=el.getBoundingClientRect();
+          if(r.height<28||r.height>150)continue;
+          if(r.width<window.innerWidth*0.5)continue;
+          if(r.bottom<window.innerHeight-8||r.bottom>window.innerHeight+8)continue;
+          if(r.height>max)max=r.height;
+        }
+        var base=(window.matchMedia&&window.matchMedia("(max-width:899px)").matches)?14:18;
+        w.style.bottom="calc("+(base+max)+"px + env(safe-area-inset-bottom))";
+      }catch(e){}
+    }
+    function blocked(){
+      try{
+        var r=a.getBoundingClientRect();
+        var pts=[[r.left+r.width/2,r.top+r.height/2],[r.left+6,r.top+6],[r.right-6,r.top+6],[r.left+6,r.bottom-6],[r.right-6,r.bottom-6]];
+        for(var i=0;i<pts.length;i++){
+          var els=document.elementsFromPoint(pts[i][0],pts[i][1]);
+          for(var j=0;j<els.length;j++){
+            var el=els[j];
+            if(el===w||w.contains(el))continue;
+            if(el===document.body||el===document.documentElement)break;
+            var tag=el.tagName;
+            if(tag==="BUTTON"||tag==="INPUT"||tag==="SELECT"||tag==="TEXTAREA")return true;
+            if(el.getAttribute&&el.getAttribute("role")==="button")return true;
+            if(tag==="A"){ var ar=el.getBoundingClientRect(); if(ar.width*ar.height<15000)return true; }
+
+          }
+        }
+      }catch(e){}
+      return false;
+    }
+    function topOf(){
+      var max=0, els=document.body.querySelectorAll("header,nav,[class*=header],[class*=topbar],[class*=navbar]");
+      for(var i=0;i<els.length;i++){ var el=els[i]; var cs=getComputedStyle(el); if(cs.position!=="fixed"&&cs.position!=="sticky")continue; var r=el.getBoundingClientRect(); if(r.top<=4&&r.height>24&&r.height<140&&r.bottom>max)max=r.bottom; }
+      return max;
+    }
+    function avoid(){
+      lift();
+      w.style.top=""; 
+      var mm=(w.style.bottom||"").match(/[0-9]+/); var cur=mm?parseInt(mm[0],10):0; if(!(cur>=0&&cur<=400))cur=14;
+      for(var i=0;i<6;i++){ if(!blocked())break; cur+=12; w.style.bottom="calc("+(cur)+"px + env(safe-area-inset-bottom))"; }
+      if(blocked()){
+        var t=topOf();
+        w.style.bottom="auto"; w.style.top=(t+12)+"px";
+        for(var k=0;k<4&&blocked();k++){ w.style.top=(t+12+12*(k+1))+"px"; }
+        if(blocked()){ w.style.top=""; w.style.bottom="calc("+cur+"px + env(safe-area-inset-bottom))"; }
+      }
+    }
+    var mobile=function(){return window.matchMedia&&window.matchMedia("(max-width:899px)").matches;};
+    function onScroll(){ if(!mobile()){ w.classList.remove("nb-pre"); return; } if((window.pageYOffset||document.documentElement.scrollTop||0)>=40) w.classList.remove("nb-pre"); else w.classList.add("nb-pre"); }
+    document.body.appendChild(w);
+    if(mobile()){ w.classList.add("nb-pre"); window.addEventListener("scroll",onScroll,{passive:true}); onScroll(); }
+    avoid();
+    window.addEventListener("resize",avoid);
+    setTimeout(avoid,1500);
+  }
+  if(!document.getElementById("nb-fab")) build();
+})();
+//]]></script>
 </body>
 </html>
 
