@@ -308,8 +308,8 @@ html[dir="ltr"] .field.i18n-wide select { width: 100%; }
 #nb-fab a.nb-fab-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:58px;height:58px;border-radius:50%;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.28),0 2px 6px rgba(0,0,0,.18);transition:transform .16s ease,box-shadow .16s ease;position:relative}
 #nb-fab a.nb-fab-btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.32)}
 #nb-fab a.nb-fab-btn svg{width:26px;height:26px;display:block}
-#nb-fab .nb-fab-label{display:none;font-size:13.5px;font-weight:700;line-height:1;padding:9px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.22)}
-@media (min-width:900px){#nb-fab .nb-fab-label{display:inline-block}}
+#nb-fab .nb-fab-label{display:none !important}
+
 #nb-fab[dir="rtl"],html[dir="rtl"] #nb-fab{flex-direction:row-reverse}
 #nb-fab{transition:opacity .2s ease,transform .2s ease}
 @media (max-width:899px){#nb-fab.nb-pre{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px)}}
@@ -321,28 +321,57 @@ html[dir="ltr"] .field.i18n-wide select { width: 100%; }
 </style>
 <script id="nb-fab-btn">//<![CDATA[
 (function(){
+  var ICON_SVG="<svg viewBox=\"0 0 24 24\"><g fill=\"#04211a\"><path d=\"M8.6 3.6 7.5 2.2\" stroke=\"#04211a\" stroke-width=\"1.1\" stroke-linecap=\"round\"/><path d=\"M15.4 3.6 16.5 2.2\" stroke=\"#04211a\" stroke-width=\"1.1\" stroke-linecap=\"round\"/><path d=\"M6.4 8.4a5.6 5.6 0 0 1 11.2 0v9.2a1.8 1.8 0 0 1-1.8 1.8H8.2a1.8 1.8 0 0 1-1.8-1.8z\"/><rect x=\"8.6\" y=\"19\" width=\"2.6\" height=\"2.6\" rx=\"1.3\"/><rect x=\"12.8\" y=\"19\" width=\"2.6\" height=\"2.6\" rx=\"1.3\"/></g><circle cx=\"9.6\" cy=\"7\" r=\".9\" fill=\"#12b981\"/><circle cx=\"14.4\" cy=\"7\" r=\".9\" fill=\"#12b981\"/><g fill=\"none\" stroke=\"#12b981\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 10.4v4.6\"/><path d=\"M9.8 12.8 12 15l2.2-2.2\"/></g><path d=\"M8.2 21.4h7.6\" fill=\"none\" stroke=\"#04211a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>";
   var APK="https://drive.google.com/file/d/1CE2KEFpusgv3J4mcsG_E3FMZ0r6YCcSX/view";
-  var BG="#12b981", FG="#04211a";
+  var BG0="#3ef07a", FG0="#04211a", RING="#065f46";
+  function themeColor(){
+    var order=["--accent","--color-primary","--primary","--theme-accent","--theme-cta","--accent-color","--brand","--main-color"];
+    var els=[document.documentElement,document.body];
+    for(var i=0;i<els.length;i++){ if(!els[i])continue; var cs; try{cs=getComputedStyle(els[i]);}catch(e){continue;}
+      for(var j=0;j<order.length;j++){ var v=(cs.getPropertyValue(order[j])||"").trim(); if(v&&/^(#|rgb)/.test(v)) return v; } }
+    return null;
+  }
+  function rgb(c){ if(!c)return null; c=c.trim();
+    if(c[0]==="#"){ if(c.length===4) c="#"+c[1]+c[1]+c[2]+c[2]+c[3]+c[3]; if(c.length!==7)return null;
+      return [parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)]; }
+    var m=c.match(/rgba?(([^)]+))/); if(!m)return null; var a=m[1].split(",").map(function(x){return parseFloat(x);});
+    if(a.length<3)return null; return [a[0],a[1],a[2]];
+  }
+  function lum(c){ var v=rgb(c); if(!v)return 0.5; var f=v.map(function(x){x/=255; return x<=0.03928?x/12.92:Math.pow((x+0.055)/1.055,2.4);}); return 0.2126*f[0]+0.7152*f[1]+0.0722*f[2]; }
+  var BG=themeColor()||BG0;
+  var FG=(lum(BG)>0.34)?"#04211a":"#ffffff";
   var L=(window.NB_I18N&&window.NB_I18N.lang)||"ar";
   var T={
-    ar:{btn:"تحميل التطبيق",note:"أندرويد بيطلب السماح بالتثبيت من مصدر غير معروف."},
-    en:{btn:"Download the app",note:"Android will ask you to allow installing from unknown sources."},
-    fr:{btn:"Télécharger l'app",note:"Android vous demandera d'autoriser l'installation de sources inconnues."}
+    ar:{btn:"تحميل التطبيق — APK"},
+    en:{btn:"Download the app — APK"},
+    fr:{btn:"Télécharger l'app — APK"}
   };
   var t=T[L]||T.ar;
+  function loginScreen(){
+    try{
+      var ins=document.querySelectorAll('input[type=password]');
+      for(var i=0;i<ins.length;i++){ var r=ins[i].getBoundingClientRect(); var cs=getComputedStyle(ins[i]);
+        if(r.width>20&&r.height>8&&cs.visibility!=="hidden"&&cs.display!=="none"&&cs.opacity!=="0") return true; }
+    }catch(e){}
+    return false;
+  }
   function build(){
+    if("portfolio"==="nabdfitness" && loginScreen()) return;
     var w=document.createElement("div"); w.id="nb-fab";
     var a=document.createElement("a"); a.className="nb-fab-btn"; a.href=APK; a.rel="noopener";
-    a.setAttribute("aria-label",t.btn); a.title=t.btn; a.style.background=BG; a.style.color=FG;
-    a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></svg>';
+    a.setAttribute("aria-label",t.btn); a.title=t.btn; a.style.background=BG; a.style.color=FG; a.style.boxShadow="0 0 0 2px "+RING+",0 6px 20px rgba(0,0,0,.28)";
+    a.innerHTML=ICON_SVG;
     var lab=document.createElement("span"); lab.className="nb-fab-label"; lab.textContent=t.btn; lab.style.background=BG; lab.style.color=FG;
-    var note=document.createElement("div"); note.className="nb-fab-note"; note.setAttribute("role","status"); note.textContent=t.note;
+    var note=document.createElement("div"); note.className="nb-fab-note"; note.setAttribute("role","tooltip");
+    var nl=document.createElement("b"); nl.textContent=t.btn; nl.style.cssText="display:block;font-size:12.5px;font-weight:700;margin-bottom:2px";
+    note.appendChild(nl);
     w.appendChild(a); w.appendChild(lab); w.appendChild(note);
     var first=true,tmr=null;
     function close(){w.classList.remove("nb-open");first=true;if(tmr){clearTimeout(tmr);tmr=null;}}
     a.addEventListener("click",function(ev){
       var touch=(window.matchMedia&&window.matchMedia("(max-width:899px)").matches);
-      if(touch&&first){ ev.preventDefault(); first=false; w.classList.add("nb-open"); tmr=setTimeout(close,4000); }
+      if(touch&&first){ ev.preventDefault(); first=false; w.classList.add("nb-open"); tmr=setTimeout(close,4000); return; }
+      close();
     });
     document.addEventListener("click",function(ev){ if(!w.contains(ev.target)) close(); },true);
     document.addEventListener("touchstart",function(ev){ if(!w.contains(ev.target)) close(); },true);
@@ -379,6 +408,14 @@ html[dir="ltr"] .field.i18n-wide select { width: 100%; }
             if(tag==="BUTTON"||tag==="INPUT"||tag==="SELECT"||tag==="TEXTAREA")return true;
             if(el.getAttribute&&el.getAttribute("role")==="button")return true;
             if(tag==="A"){ var ar=el.getBoundingClientRect(); if(ar.width*ar.height<15000)return true; }
+            if(tag==="DIV"||tag==="SECTION"||tag==="ARTICLE"||tag==="LI"){
+              var dr=el.getBoundingClientRect(); var dt=(el.textContent||"").trim();
+              if(dt.length>3&&dr.width*dr.height<30000)return true;
+            }
+            if(tag==="SPAN"||tag==="P"||tag==="B"||tag==="STRONG"||tag==="LABEL"||tag==="TD"||tag==="H1"||tag==="H2"||tag==="H3"||tag==="H4"){
+              var tx=(el.textContent||"").trim();
+              if(tx.length>1){ var er=el.getBoundingClientRect(); if(er.width*er.height>240)return true; }
+            }
 
           }
         }
@@ -394,7 +431,7 @@ html[dir="ltr"] .field.i18n-wide select { width: 100%; }
       lift();
       w.style.top=""; 
       var mm=(w.style.bottom||"").match(/[0-9]+/); var cur=mm?parseInt(mm[0],10):0; if(!(cur>=0&&cur<=400))cur=14;
-      for(var i=0;i<6;i++){ if(!blocked())break; cur+=12; w.style.bottom="calc("+(cur)+"px + env(safe-area-inset-bottom))"; }
+      for(var i=0;i<10;i++){ if(!blocked())break; cur+=12; w.style.bottom="calc("+(cur)+"px + env(safe-area-inset-bottom))"; }
       if(blocked()){
         var t=topOf();
         w.style.bottom="auto"; w.style.top=(t+12)+"px";
@@ -413,6 +450,7 @@ html[dir="ltr"] .field.i18n-wide select { width: 100%; }
   if(!document.getElementById("nb-fab")) build();
 })();
 //]]></script>
+
 </body>
 </html>
 
