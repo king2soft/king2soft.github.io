@@ -434,13 +434,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom)) !important}
             lift();
       w.style.top=""; 
       var mm=(w.style.bottom||"").match(/[0-9]+/); var cur=mm?parseInt(mm[0],10):0; if(!(cur>=0&&cur<=400))cur=14;
-      for(var i=0;i<10;i++){ if(!blocked())break; cur+=12; w.style.bottom="calc("+(cur)+"px + env(safe-area-inset-bottom))"; }
-      if(blocked()){
-        var t=topOf();
-        w.style.bottom="auto"; w.style.top=(t+12)+"px";
-        for(var k=0;k<4&&blocked();k++){ w.style.top=(t+12+12*(k+1))+"px"; }
-        if(blocked()){ w.style.top=""; w.style.bottom="calc("+cur+"px + env(safe-area-inset-bottom))"; }
-      }
+      for(var i=0;i<4;i++){ if(!blocked())break; cur+=12; w.style.bottom="calc("+(cur)+"px + env(safe-area-inset-bottom))"; }
     }
     var mobile=function(){return window.matchMedia&&window.matchMedia("(max-width:899px)").matches;};
     document.body.appendChild(w);
@@ -451,6 +445,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom)) !important}
   if(!document.getElementById("nb-fab")) build();
 })();
 //]]></script>
+
 
 
 
