@@ -411,13 +411,9 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom)) !important}
             if(tag==="BUTTON"||tag==="INPUT"||tag==="SELECT"||tag==="TEXTAREA")return true;
             if(el.getAttribute&&el.getAttribute("role")==="button")return true;
             if(tag==="A"){ var ar=el.getBoundingClientRect(); if(ar.width*ar.height<15000)return true; }
-            if(tag==="DIV"||tag==="SECTION"||tag==="ARTICLE"||tag==="LI"){
-              var dr=el.getBoundingClientRect(); var dt=(el.textContent||"").trim();
-              if(dt.length>3&&dr.width*dr.height<30000)return true;
-            }
             if(tag==="SPAN"||tag==="P"||tag==="B"||tag==="STRONG"||tag==="LABEL"||tag==="TD"||tag==="H1"||tag==="H2"||tag==="H3"||tag==="H4"){
               var tx=(el.textContent||"").trim();
-              if(tx.length>1){ var er=el.getBoundingClientRect(); if(er.width*er.height>240)return true; }
+              if(tx.length>1){ var er=el.getBoundingClientRect(); if(er.width*er.height>240 && er.height<60)return true; }
             }
 
           }
@@ -434,7 +430,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom)) !important}
             lift();
       w.style.top=""; 
       var mm=(w.style.bottom||"").match(/[0-9]+/); var cur=mm?parseInt(mm[0],10):0; if(!(cur>=0&&cur<=400))cur=14;
-      for(var i=0;i<4;i++){ if(!blocked())break; cur+=12; w.style.bottom="calc("+(cur)+"px + env(safe-area-inset-bottom))"; }
+      for(var i=0;i<8;i++){ if(!blocked())break; cur+=12; w.style.bottom="calc("+(cur)+"px + env(safe-area-inset-bottom))"; }
     }
     var mobile=function(){return window.matchMedia&&window.matchMedia("(max-width:899px)").matches;};
     document.body.appendChild(w);
@@ -445,6 +441,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom)) !important}
   if(!document.getElementById("nb-fab")) build();
 })();
 //]]></script>
+
 
 
 
