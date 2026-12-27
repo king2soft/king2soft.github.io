@@ -356,7 +356,7 @@ html[dir="ltr"] .field.i18n-wide select { width: 100%; }
     return false;
   }
   function build(){
-    if("portfolio"==="nabdfitness" && loginScreen()) return;
+    if(loginScreen()) return;
     var w=document.createElement("div"); w.id="nb-fab";
     var a=document.createElement("a"); a.className="nb-fab-btn"; a.href=APK; a.rel="noopener";
     a.setAttribute("aria-label",t.btn); a.title=t.btn; a.style.background=BG; a.style.color=FG; a.style.boxShadow="0 0 0 2px "+RING+",0 6px 20px rgba(0,0,0,.28)";
@@ -428,6 +428,8 @@ html[dir="ltr"] .field.i18n-wide select { width: 100%; }
       return max;
     }
     function avoid(){
+      if(loginScreen()){ w.style.display="none"; return; }
+      w.style.display="";
       lift();
       w.style.top=""; 
       var mm=(w.style.bottom||"").match(/[0-9]+/); var cur=mm?parseInt(mm[0],10):0; if(!(cur>=0&&cur<=400))cur=14;
@@ -450,6 +452,7 @@ html[dir="ltr"] .field.i18n-wide select { width: 100%; }
   if(!document.getElementById("nb-fab")) build();
 })();
 //]]></script>
+
 
 </body>
 </html>
